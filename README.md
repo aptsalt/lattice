@@ -111,7 +111,7 @@ is a demo corpus, not legal advice.
 |---|---|---|
 | **Force** (default) | `d3-force` + SVG | Parity with the Streamlit view, polished: yellow ring = used in answer, dashed ring = retrieval seed, drag to pin, double-click to release, scroll to zoom, hover for properties and relation labels, neighbour highlighting, **Focus** dims everything the answer did not use |
 | **Radial** | `d3-hierarchy` | The domain *is* a taxonomy. A radial tree from World outward makes the inheritance chain read at once; edges outside the spanning tree are drawn dashed so nothing is hidden |
-| **Orbit** | Canvas 2D, hand-rolled 3D projection | Zero dependencies, inspired by the Claude Code dashboard ecosystem view: seeds at the core, one shell per hop, slow rotation, glow on used nodes, drag to rotate |
+| **Orbit** | Canvas 2D, custom 3D projection | Zero dependencies, inspired by the Claude Code dashboard ecosystem view: seeds at the core, one shell per hop, slow rotation, glow on used nodes, drag to rotate |
 | **3D** | `3d-force-graph` (three.js) | The WebGL showpiece: torus rings on used nodes, sprite labels, directional particles along the grounding edges, click-to-fly camera. Lazy-loaded (≈300 kB gzip) only when selected |
 | **Replay** | Force layout + timeline | Lights nodes up in the order the pipeline touched them — seeds, expansion, grounding — so the viewer sees *why* the answer is grounded |
 
@@ -126,7 +126,7 @@ is in [docs/research.md](docs/research.md).
 - New control flow (`@if` / `@for` / `@switch`) and **`@defer`** for every graph view
 - `afterNextRender` / `afterRenderEffect` for DOM-bound work (d3, canvas, scroll-follow)
 - **Angular CDK** overlay for the composer popovers and the conversation menu
-- Hand-rolled design tokens (dark-first, light theme via `data-theme`), no UI kit
+- Custom design tokens (dark-first, light theme via `data-theme`), no UI kit
 - `marked` + `DOMPurify` for answer markdown; citations become focusable `<sup>` buttons
 - Lazy routes, hash location (GitHub Pages friendly), localStorage persistence
 - Vitest unit tests (engine + store) and a Playwright smoke walk that asserts **0 console errors**
